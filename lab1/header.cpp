@@ -3,6 +3,7 @@
 #include<iostream>
 #include<iomanip>
 #include<fstream>
+#include <string>
 using namespace std::chrono;
 int linearSearch(int* array, int size, int element) {
 	for (int i = 0; i < size; i++) {
@@ -12,7 +13,7 @@ int linearSearch(int* array, int size, int element) {
 }
 int linearSearch(int* array, int size, int element, long long& all_cmp,long long& elem_cmp) {
 	for (int i = 0; i < size; i++) {
-		all_cmp+2;
+		all_cmp+=2;
 		elem_cmp++;
 		if (array[i] == element) return i;
 	}
@@ -30,18 +31,18 @@ int linearBarierSearch(int* array, int size, int element) {
 	return -1;
 }
 int linearBarierSearch(int* array, int size, int element,long long& all_cmp,long long& elem_cmp) {
-	int last = array[size - 1];
-	array[size - 1] = element;
-	int i = 0;
-	while (array[i] != element) {
+	array[size] = element;
+	size++;
+	int i = -1;
+	do {
 		all_cmp++;
 		elem_cmp++;
 		i++;
+	} while (array[i] != element);
+	if (i != size - 1) {
+		all_cmp++;
+		return i;
 	}
-	array[size - 1] = last;
-	all_cmp += 2;
-	elem_cmp++;
-	if (i != size - 1 || last == element)return i;
 	return -1;
 }
 int BinarySearch(int* array, int size, int element)
@@ -59,24 +60,21 @@ int BinarySearch(int* array, int size, int element)
 }
 int BinarySearch(int* array, int size, int element, long long& all_cmp, long long& elem_cmp)
 {
-	int left = 0, right = size - 1;
-	while (left <= right) {
+	int l = 0;
+	int r = size - 1;
+	while (r >= l) {
 		all_cmp++;
-		int middle = (left + right) / 2;
-		if (array[middle] == element) {
+		int m = (l + r) / 2;
+		if (array[m] == element) {
 			all_cmp++;
 			elem_cmp++;
-			return middle;
+			return m;
 		}
-		else if (array[middle] < element) {
-			left = middle + 1;
-			all_cmp += 2;
-			elem_cmp += 2;
-		}
-		else { 
-			right = middle - 1;
-			all_cmp += 2;
-			elem_cmp += 2;
+		else {
+			if (array[m] > element) r = m - 1;
+			else l = m + 1;
+			all_cmp++;
+			elem_cmp++;
 		}
 	}
 	return -1;
@@ -89,28 +87,24 @@ int RecursiveBinarySearch(int* array, int element, int left,int right)
 	else if (array[middle] < element) return RecursiveBinarySearch(array, element, middle + 1, right);
 	else return RecursiveBinarySearch(array, element, left, middle - 1);
 }
-int RecursiveBinarySearch(int* array, int element, int left, int right, long long& all_cmp, long long& elem_cmp)
+int RecursiveBinarySearch(int* array, int element,int left,int right, long long& all_cmp, long long& elem_cmp)
 {
-	if (left > right) { 
+	if (left > right) {
 		all_cmp++;
 		return -1;
 	}
-	int middle = (left + right) / 2;
-	if (array[middle] == element) { 
+	int m = (right + left) / 2;
+	if (array[m] == element) {
 		all_cmp++;
 		elem_cmp++;
-		return middle;
+		return m;
 	}
-	else if (array[middle] < element) {
-		all_cmp += 2;
-		elem_cmp += 2;
-		return RecursiveBinarySearch(array, element, middle + 1, right); 
+	if (array[m] > element) {
+		all_cmp++;
+		elem_cmp++;
+		RecursiveBinarySearch(array, element, left, m - 1, all_cmp, elem_cmp);
 	}
-	else {
-		all_cmp += 2;
-		elem_cmp += 2;
-		return RecursiveBinarySearch(array, element, left, middle - 1);
-	}
+	else RecursiveBinarySearch(array, element, m + 1, right, all_cmp, elem_cmp);
 }
 int* fillArray(int*& array, int size)
 {
@@ -208,9 +202,19 @@ Result RecursiveBinary(int* array, int size, int element, int left, int right, i
 }
 void Print(const std::string& filename, Result res)
 {
-	std::ofstream out(filename);
-	out << std::setw(10) << res.all_cmp<< "|";
-	out << std::setw(10) << res.elem_cmp<<"|";
-	out << std::setw(10) << res.all_time<<"|";
+	std::ofstream file(filename, std::ios::app);
+	file << std::setw(10) << res.all_cmp << "|";
+	file << std::setw(10) << res.elem_cmp << "|";
+	file << std::setw(10) << res.all_time;
+	file.close();
+}
+void PrintTitle(const std::string& filename)
+{
+	std::ofstream out(filename, std::ios::app);
+	out << std::setw(33) << "Первый элемент"
+		<< std::setw(33) << "Последний элемент"
+		<< std::setw(33) << "Середина"
+		<< std::setw(33) << "Нет элемента" << std::endl;
+	out.close();
 	out.close();
 }

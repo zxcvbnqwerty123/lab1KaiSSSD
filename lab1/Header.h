@@ -1,5 +1,5 @@
 #pragma once
-#include<string>
+#include <string>
 #define SIZE 10000000
 struct Result {
 	long long elem_cmp;
@@ -14,5 +14,6 @@ int* fillArray(int*& array, int size);
 Result linear(int* array, int size, int element, int pos);
 Result Barier(int* array, int size, int element, int pos);
 Result Binary(int* array, int size, int element, int pos);
-Result RecursiveBinary(int* array, int element, int left, int right, int pos);
+Result RecursiveBinary(int* array,int size, int element, int left, int right, int pos);
 void Print(const std::string& filename, Result res);
+void PrintTitle(const std::string& filename);
