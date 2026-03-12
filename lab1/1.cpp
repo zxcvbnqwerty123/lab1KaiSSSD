@@ -26,14 +26,14 @@ int main()
 	Print(filename, Barier(array, SIZE, element, SIZE/2));
 	Print(filename, Barier(array, SIZE, element, -1));
 	file.open(filename, ios::app);
-	file << "\nBinary Search:";
+	file << "\nBinarySearch:";
 	file.close();
 	Print(filename, Binary(array, SIZE, element, 0));
 	Print(filename, Binary(array, SIZE, element, SIZE-1));
 	Print(filename, Binary(array, SIZE, element, SIZE/2));
 	Print(filename, Binary(array, SIZE, element, -1));
 	file.open(filename, ios::app);
-	file << "\nRecursive:    ";
+	file << "\nRecursive:   ";
 	file.close();
 	Print(filename, RecursiveBinary(array,SIZE,element,0,SIZE-1,0));
 	Print(filename, RecursiveBinary(array,SIZE, element, 0, SIZE - 1, SIZE-1));

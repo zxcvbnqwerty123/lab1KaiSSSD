@@ -1,27 +1,23 @@
 ﻿#include <iostream>
 using namespace std;
+#include <fstream>
 struct Pos {
 	int row;
 	int col;
 	Pos():row(-1),col(-1){}
 	Pos(int r, int c) : row(r), col(c){}
 };
-int** fillArray(int row, int col);
+int** fillArray(const string& filename, int& row, int& col);
+void printArray(int** array, int row, int col);
 Pos LinearSearch(int** array, int element, int row, int col);
 Pos BarierSearch(int** array, int element, int row, int col);
 int main() {
     int row, col;
-    do {
-        std::cout << "input row"<<endl;
-        cin >> row;
-    } while (row < 1);
-    do {
-        std::cout << "input col"<<endl;
-        cin >> col;
-    } while (col < 1);
-    int**array=fillArray(row, col);
+    string filename = "2.txt";
     int element;
-    cout << "input element: "<<endl;
+    int**array=fillArray(filename,row,col);
+    printArray(array, row, col);
+    cout << "Input element: " << endl;
     cin >> element;
     Pos Linear = LinearSearch(array,element, row, col);
     cout << "Linear result: ";
@@ -34,17 +30,17 @@ int main() {
     }
     delete[]array;
 }
-int** fillArray(int row, int col) {
+int** fillArray(const string& filename, int& row, int& col) {
+    ifstream file(filename);
+    file >> row >> col;
     int** array = new int* [row];
     for (int i = 0; i < row; i++) {
         array[i] = new int[col];
-    }
-    for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
-            cout << "Input " << j + 1 << " element for " << i << " row:" << endl;
-            cin >> array[i][j];
+            file >> array[i][j];
         }
     }
+    file.close();
     return array;
 }
 Pos LinearSearch(int** array, int element, int row, int col) {
@@ -75,4 +71,12 @@ Pos BarierSearch(int** array, int element, int row, int col) {
         return Pos();
     }
     return result;
+}
+void printArray(int** array, int row, int col) {
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < col; j++) {
+            cout << array[i][j]<<" ";
+        }
+        cout << endl;
+    }
 }

@@ -211,10 +211,9 @@ void Print(const std::string& filename, Result res)
 void PrintTitle(const std::string& filename)
 {
 	std::ofstream out(filename, std::ios::app);
-	out << std::setw(33) << "Первый элемент"
-		<< std::setw(33) << "Последний элемент"
-		<< std::setw(33) << "Середина"
-		<< std::setw(33) << "Нет элемента" << std::endl;
-	out.close();
+	out << std::setw(37) << "Первый элемент"
+		<< std::setw(32) << "Последний элемент"
+		<< std::setw(32) << "Середина"
+		<< std::setw(32) << "Нет элемента" << std::endl;
 	out.close();
 }

@@ -1,2 +1,4 @@
-﻿  lab1.cpp
-  lab1.vcxproj -> D:\programming\КАиСД\lab1\x64\Debug\lab1.exe
+﻿D:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(531,5): warning MSB8028: промежуточный каталог (x64\Debug\) содержит файлы, которые используются совместно с другим проектом (lab1.vcxproj).  Это может привести к ошибкам очистки и перестроения.
+  header.cpp
+D:\Users\class\source\repos\zxcvbnqwerty123\lab1KaiSSSD\lab1\header.cpp(108): warning C4715: RecursiveBinarySearch: значение возвращается не при всех путях выполнения
+  lab1.vcxproj -> D:\Users\class\source\repos\zxcvbnqwerty123\lab1KaiSSSD\x64\Debug\1.exe

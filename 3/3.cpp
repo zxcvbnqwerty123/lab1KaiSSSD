@@ -9,14 +9,16 @@ struct Pos {
 	Pos(int r, int c) : row(r), col(c) {}
 };
 int** fillArray(const string& filename,int& row, int& col);
+void printArray(int** array, int row, int col);
 Pos BinarySearch(int** array, int element, int row, int col);
 int main() {
     int row, col;
 	string filename = "array.txt";
     int element;
+    int** array = fillArray(filename, row, col);
+    printArray(array, row, col);
     cout << "input element: " << endl;
     cin >> element;
-    int** array = fillArray(filename, row, col);
     Pos result = BinarySearch(array, element, row, col);
     cout << "Result: " << endl;
     cout << result.row << " " << result.col << endl;
@@ -56,4 +58,12 @@ Pos BinarySearch(int** array, int element, int row, int col) {
         }
     }
     return Pos();
+}
+void printArray(int** array, int row, int col) {
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < col; j++) {
+            cout << array[i][j] << " ";
+        }
+        cout << endl;
+    }
 }
